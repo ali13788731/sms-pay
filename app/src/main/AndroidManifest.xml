@@ -122,6 +122,11 @@
             android:parentActivityName=".MainActivity" />
 
         <activity
+            android:name=".MoreActivity"
+            android:exported="false"
+            android:parentActivityName=".MainActivity" />
+
+        <activity
             android:name=".DashboardActivity"
             android:exported="false"
             android:parentActivityName=".MainActivity" />

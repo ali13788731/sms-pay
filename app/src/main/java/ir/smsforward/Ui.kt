@@ -110,7 +110,7 @@ class Ui(val c: Context) {
             addView(column(16).apply(content))
         }
 
-    fun button(label: String, filled: Boolean = true, onClick: () -> Unit): MaterialButton =
+    fun button(label: String, filled: Boolean = true, locked: Boolean = false, onClick: () -> Unit): MaterialButton =
         MaterialButton(c, null, if (filled) com.google.android.material.R.attr.materialButtonStyle else com.google.android.material.R.attr.materialButtonOutlinedStyle).apply {
             text = label
             typeface = font(true)
@@ -120,6 +120,14 @@ class Ui(val c: Context) {
             layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
                 .apply { topMargin = dp(8) }
             setOnClickListener { onClick() }
+            if (locked && !Premium.isActive(c)) {
+                // دکمه‌ی مخصوص اشتراک: تاج دارد و کم‌رنگ است (لمسش همچنان صفحه‌ی اشتراک را باز می‌کند)
+                icon = ContextCompat.getDrawable(c, R.drawable.ic_crown_sm)?.mutate()
+                iconTint = android.content.res.ColorStateList.valueOf(ContextCompat.getColor(c, R.color.premium))
+                iconGravity = MaterialButton.ICON_GRAVITY_TEXT_START
+                iconPadding = dp(8)
+                alpha = 0.55f
+            }
         }
 
     fun premiumButton(label: String, onClick: () -> Unit): MaterialButton = button(label, true, onClick).apply {
@@ -132,6 +140,7 @@ class Ui(val c: Context) {
         if (crown && !Premium.isActive(c)) {
             setCompoundDrawablesRelativeWithIntrinsicBounds(ContextCompat.getDrawable(c, R.drawable.ic_crown_sm)?.mutate()?.also { it.setTint(ContextCompat.getColor(c, R.color.premium)) }, null, null, null)
             compoundDrawablePadding = dp(8)
+            alpha = 0.55f
         }
         typeface = font(false)
         isChecked = checked

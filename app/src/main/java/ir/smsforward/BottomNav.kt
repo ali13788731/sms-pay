@@ -75,6 +75,17 @@ object BottomNav {
             layoutParams = FrameLayout.LayoutParams(u.dp(24), u.dp(24), Gravity.CENTER)
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
         })
+        // «گزارش» مخصوص اشتراک است: تاج کوچک گوشه‌ی آیکون تا اشتراک فعال شود
+        if (tab == Tab.LOG && !Premium.isActive(a)) {
+            pill.addView(ImageView(a).apply {
+                setImageResource(R.drawable.ic_crown_sm)
+                imageTintList = android.content.res.ColorStateList.valueOf(u.color(R.color.premium))
+                layoutParams = FrameLayout.LayoutParams(u.dp(14), u.dp(14), Gravity.TOP or Gravity.END).apply {
+                    topMargin = u.dp(0); marginEnd = u.dp(8)
+                }
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            })
+        }
         col.addView(pill)
         col.addView(TextView(a).apply {
             text = a.getString(tab.label)

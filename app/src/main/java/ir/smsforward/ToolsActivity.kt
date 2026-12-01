@@ -55,7 +55,7 @@ class ToolsActivity : PageActivity() {
             }))
             if (f != null) r.addView(u.crown(20))
             addView(r)
-        }.apply { setOnClickListener { if (locked && f != null) showPremium(f) else go() } })
+        }.apply { if (locked && f != null) alpha = 0.55f; setOnClickListener { if (locked && f != null) showPremium(f) else go() } })
     }
 
     override val navTab: BottomNav.Tab? = BottomNav.Tab.TOOLS
@@ -78,7 +78,7 @@ class ToolsActivity : PageActivity() {
             addView(u.switch(lx("هشدار روی پیامک‌های مشکوک (فیشینگ)"), a.flagSuspicious && !lock, crown = true) { if (lock) { showPremium(Feature.SMART); rebuild() } else a.flagSuspicious = it })
             addView(u.divider())
             addView(u.hint(lx("سقف تعداد پیام در دقیقه (۰ = بدون سقف): ") + Fa.num(a.rateLimit)))
-            addView(u.button(lx("تغییر سقف"), false) {
+            addView(u.button(lx("تغییر سقف"), false, locked = lock) {
                 if (lock) return@button showPremium(Feature.SMART)
                 val et = ui.input(lx("عدد"), a.rateLimit.toString(), number = true)
                 MaterialAlertDialogBuilder(this@ToolsActivity, R.style.ThemeOverlay_App_Dialog)
@@ -97,7 +97,7 @@ class ToolsActivity : PageActivity() {
                 if (lock) { showPremium(Feature.TOOLS); rebuild() } else a.simAlert = it
             })
             addView(u.hint(lx("هشدار سکوت: اگر این‌قدر ساعت پیامکی نرسید (۰ = خاموش): ") + Fa.num(a.silenceHours)))
-            addView(u.button(lx("تغییر ساعت سکوت"), false) {
+            addView(u.button(lx("تغییر ساعت سکوت"), false, locked = lock) {
                 if (lock) return@button showPremium(Feature.TOOLS)
                 val et = ui.input(lx("ساعت"), a.silenceHours.toString(), number = true)
                 MaterialAlertDialogBuilder(this@ToolsActivity, R.style.ThemeOverlay_App_Dialog)
@@ -128,7 +128,7 @@ class ToolsActivity : PageActivity() {
                 else a.appLock = it
             })
             addView(u.divider())
-            addView(u.button(lx("📤 پشتیبان‌گیری (خروجی فایل)"), false) {
+            addView(u.button(lx("📤 پشتیبان‌گیری (خروجی فایل)"), false, locked = lock) {
                 if (lock) return@button showPremium(Feature.TOOLS)
                 askPass(lx("رمز فایل (اختیاری؛ خالی = بدون رمز)")) { pass ->
                     MaterialAlertDialogBuilder(this@ToolsActivity, R.style.ThemeOverlay_App_Dialog)
@@ -138,7 +138,7 @@ class ToolsActivity : PageActivity() {
                         .setNegativeButton(lx("نه")) { _, _ -> doExport(false, pass) }.show()
                 }
             })
-            addView(u.button(lx("📥 بازیابی از فایل"), false) {
+            addView(u.button(lx("📥 بازیابی از فایل"), false, locked = lock) {
                 if (lock) return@button showPremium(Feature.TOOLS)
                 importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
             })

@@ -264,7 +264,7 @@ class RuleActivity : BaseActivity() {
 
     private fun applyMode() {
         b.recvSection.isVisible = advancedUi
-        b.sendCard.isVisible = advancedUi
+        b.sendCard.isVisible = true // «ارسال با» در حالت ساده هم هست
         b.advHost.isVisible = advancedUi
         b.modeHint.setText(if (advancedUi) R.string.mode_hint_advanced else R.string.mode_hint_normal)
     }
@@ -279,7 +279,11 @@ class RuleActivity : BaseActivity() {
 
         applyMode()
         // «ارسال با» مخصوص اشتراک است: برای رایگان کم‌رنگ و قفل (لمس = پنجره‌ی اشتراک)
-        b.sendCard.alpha = if (free) 0.6f else 1f
+        b.sendCard.alpha = if (free) 0.5f else 1f
+        // گزینه‌های مخصوص اشتراک داخل چیپ‌ها هم کم‌رنگ می‌شوند
+        b.filterListed.alpha = if (free && !Premium.FREE_SPECIFIC_SENDERS) 0.5f else 1f
+        listOf(b.recvAll, b.recvSim2).forEach { it.alpha = if (free && multi) 0.5f else 1f }
+        listOf(b.sendSim1, b.sendSim2).forEach { it.alpha = if (free) 0.5f else 1f }
 
         badge(b.badgeInfo, true)
         badge(b.badgeRecv, true)
@@ -293,20 +297,20 @@ class RuleActivity : BaseActivity() {
         b.nameInput.isFocusableInTouchMode = !free
         b.nameInput.isCursorVisible = !free
         b.nameLayout.hint = getString(if (free) R.string.hint_rule_name_auto else R.string.hint_rule_name)
-        b.nameLayout.alpha = if (free) 0.6f else 1f
+        b.nameLayout.alpha = if (free) 0.5f else 1f
 
         // کلید روشن/خاموش
         if (free) {
             ruleEnabled = true
             b.switchRule.isChecked = true
         }
-        b.switchRule.alpha = if (free) 0.6f else 1f
+        b.switchRule.alpha = if (free) 0.5f else 1f
 
         // قالب
         b.templateInput.isFocusable = !free
         b.templateInput.isFocusableInTouchMode = !free
         b.templateInput.isCursorVisible = !free
-        b.templateCard.alpha = if (free) 0.6f else 1f
+        b.templateCard.alpha = if (free) 0.5f else 1f
         b.btnResetTemplate.isVisible = !free
         if (free) {
             val def = Template.defaultFor(multi)
@@ -314,7 +318,7 @@ class RuleActivity : BaseActivity() {
         }
 
         // مقصد: یک شماره‌ی تایپی؛ مخاطبین قفل
-        b.btnPickTargets.alpha = if (free) 0.6f else 1f
+        b.btnPickTargets.alpha = if (free) 0.5f else 1f
         b.targetsLayout.setHelperText(getString(if (free) R.string.helper_targets_free else R.string.helper_targets))
         if (free) {
             b.targetsInput.setAdapter(null as SuggestAdapter?)

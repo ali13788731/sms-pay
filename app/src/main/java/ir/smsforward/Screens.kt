@@ -38,15 +38,17 @@ internal fun Ui.tapRow(
 }.apply {
     isClickable = true
     isFocusable = true
+    if (locked) alpha = 0.55f
     setOnClickListener { onClick() }
 }
 
 /** ورود نرم و پله‌ای: هر عنصر کمی دیرتر از قبلی از پایین بالا می‌آید. */
 internal fun animateIn(views: List<View>, startDelay: Long = 0L) {
     views.forEachIndexed { i, v ->
+        val target = v.alpha // کم‌رنگیِ بخش‌های قفل نباید با انیمیشن ورود از بین برود
         v.alpha = 0f
         v.translationY = 28f * v.resources.displayMetrics.density
-        v.animate().alpha(1f).translationY(0f).setStartDelay(startDelay + i * 70L).setDuration(380)
+        v.animate().alpha(target).translationY(0f).setStartDelay(startDelay + i * 70L).setDuration(380)
             .setInterpolator(DecelerateInterpolator()).start()
     }
 }
