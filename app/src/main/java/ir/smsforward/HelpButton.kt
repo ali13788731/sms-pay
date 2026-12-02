@@ -81,6 +81,12 @@ class HelpButton @JvmOverloads constructor(c: Context, attrs: AttributeSet? = nu
         HelpState.prefs(context).unregisterOnSharedPreferenceChangeListener(listener)
         super.onDetachedFromWindow()
     }
+
+    /** وقتی از صفحه‌ی دیگر برمی‌گردیم وضعیت سراسری راهنما دوباره اعمال می‌شود */
+    override fun onWindowVisibilityChanged(visibility: Int) {
+        super.onWindowVisibilityChanged(visibility)
+        if (visibility == View.VISIBLE) applyVisibility()
+    }
 }
 
 /** دکمه‌ی بالای صفحه: نمایش/پنهان‌کردن همه‌ی علامت‌های راهنمای برنامه. */
@@ -125,6 +131,11 @@ class HelpToggle @JvmOverloads constructor(c: Context, attrs: AttributeSet? = nu
     override fun onDetachedFromWindow() {
         HelpState.prefs(context).unregisterOnSharedPreferenceChangeListener(listener)
         super.onDetachedFromWindow()
+    }
+
+    override fun onWindowVisibilityChanged(visibility: Int) {
+        super.onWindowVisibilityChanged(visibility)
+        if (visibility == View.VISIBLE) paint()
     }
 
     companion object {

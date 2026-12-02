@@ -36,8 +36,8 @@ class ChannelsActivity : PageActivity() {
                 addView(u.body(lx("از دکمه‌ی پایین یکی را اضافه کنید؛ آموزش قدم‌به‌قدم داخل هر فرم هست.")))
             })
         }
-        list.forEach { ch ->
-            col.addView(u.card {
+        val pager = Pager<Channel>(u, col, 10) { ch ->
+            u.card {
                 val r = u.row()
                 r.addView(u.weight(u.column().apply {
                     addView(u.text(ch.name.ifBlank { ch.type.title }, 15f, true))
@@ -50,8 +50,9 @@ class ChannelsActivity : PageActivity() {
                     if (!prem) showPremium(Feature.CHANNELS)
                     else startActivity(Intent(this@ChannelsActivity, ChannelEditActivity::class.java).putExtra(ChannelEditActivity.EXTRA_ID, ch.id))
                 }
-            })
+            }
         }
+        pager.reset(list)
         col.addView(u.button(lx("➕ افزودن کانال"), true) {
             if (!prem) return@button showPremium(Feature.CHANNELS)
             startActivity(Intent(this, ChannelTypeActivity::class.java))

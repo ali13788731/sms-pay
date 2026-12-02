@@ -14,6 +14,7 @@ object En {
         part7(m)
         part8(m)
         part9(m)
+        part10(m)
         m
     }
     private fun part0(m: HashMap<String, String>) {
@@ -645,5 +646,27 @@ object En {
         m["مخاطب شما: {0} · {1}"] = "Your contact: {0} · {1}"
         m["ذخیره‌شده"] = "Saved"
         m["فرستنده‌های ذخیره‌شده و دیده‌شده"] = "Saved and seen senders"
+    }
+    private fun part10(m: HashMap<String, String>) {
+        m["«ابزارها ← مدیریت مالی» را باز کنید و روشن کنید. از این پس مبلغ، نوع (واریز/برداشت) و دسته از پیامک‌های بانکی ذخیره می‌شود، نه متن پیامک."] = "Open “Tools → Finance” and turn it on. From then on only the amount, type (deposit/withdrawal) and category of bank messages are saved, not the message text."
+        m["آموزش‌های حالت پیشرفته نمایش داده می‌شود."] = "Showing guides for Advanced mode."
+        m["آموزش‌های حالت ساده نمایش داده می‌شود؛ برای بقیه، «پیشرفته» را روشن کنید."] = "Showing guides for Simple mode; switch to “Advanced” to see the rest."
+        m["انتخاب‌شده: {0}"] = "Selected: {0}"
+        m["جستجوی فرستنده…"] = "Search senders…"
+        m["موردی پیدا نشد"] = "Nothing found"
+        m["نام را کامل‌تر بنویسید یا با «افزودن دستی» اضافه‌اش کنید."] = "Type more of the name, or add it with “Add manually”."
+        m["قدم‌به‌قدم، طبق حالت ساده یا پیشرفته"] = "Step by step, for Simple or Advanced mode"
+        m["{0} · {1} مانده"] = "{0} · {1} left"
+        m["👑 پریمیوم فعال است"] = "👑 Premium is active"
+        m["همه‌ی امکانات ویژه برایتان باز است"] = "All premium features are unlocked"
+        m["نمایش بیشتر ({0} مورد دیگر)"] = "Show more ({0} more)"
+        m["🎯 فرستنده‌های مشخص چطور کار می‌کند؟"] = "🎯 How do specific senders work?"
+        m["نام یا شماره‌ی فرستنده را وارد کنید"] = "Enter the sender’s name or number"
+        m["مثل Digikala، نام بانک، یا 3000xxxx. با ویرگول جدا کنید."] = "Like Digikala, a bank name, or 3000xxxx. Separate with commas."
+        m["یا از فهرست پایین انتخاب کنید"] = "Or pick from the list below"
+        m["هر پیامکی که می‌رسد، نام فرستنده‌اش اینجا ذخیره می‌شود تا بتوانید تیکتش را بزنید."] = "Every message that arrives saves its sender here, so you can just tick it."
+        m["فقط همین‌ها منتقل می‌شوند"] = "Only these are forwarded"
+        m["پیامک بقیه‌ی فرستنده‌ها با این قانون کاری ندارد."] = "Messages from other senders are ignored by this rule."
+        m["💡 پیامک بانک‌ها و فروشگاه‌ها شماره ندارند و فقط یک نام دارند؛ همان نام را بنویسید."] = "💡 Banks and shops have no number, only a name; type that name."
     }
 }

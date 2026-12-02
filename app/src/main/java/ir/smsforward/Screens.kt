@@ -54,7 +54,7 @@ internal fun animateIn(views: List<View>, startDelay: Long = 0L) {
 }
 
 /**
- * زبانه‌ی «بیشتر»: اشتراک، آموزش‌ها، حریم خصوصی، درباره، و در حالت پیشرفته کانال‌ها/داشبورد/مدیریت مالی.
+ * زبانه‌ی «بیشتر»: اشتراک، آموزش‌ها (طبق حالت ساده/پیشرفته)، حریم خصوصی و درباره. امکانات کاری (کانال‌ها، داشبورد، مدیریت مالی…) فقط در «ابزارها» هستند.
  */
 class MoreActivity : PageActivity() {
     override val pageTitle: String get() = getString(R.string.nav_more)
@@ -63,7 +63,6 @@ class MoreActivity : PageActivity() {
     override fun build(col: LinearLayout) {
         val u = ui
         val prem = premium()
-        val adv = Prefs(this).advancedMode
         val items = ArrayList<View>()
 
         // کارت اشتراک
@@ -90,18 +89,7 @@ class MoreActivity : PageActivity() {
         })
         items += hero
 
-        if (adv) {
-            items += u.tapRow(R.drawable.ic_send, lx("کانال‌ها"), lx("تلگرام، بله، ایمیل و…"), !prem) {
-                if (prem) openPage(ChannelsActivity::class.java) else showPremium(Feature.CHANNELS)
-            }
-            items += u.tapRow(R.drawable.ic_history, lx("داشبورد"), lx("نمودار و آمار"), !prem) {
-                if (prem) openPage(DashboardActivity::class.java) else showPremium(Feature.TOOLS)
-            }
-            items += u.tapRow(R.drawable.ic_receipt, lx("مدیریت مالی"), lx("واریز و برداشت"), !prem) {
-                if (prem) openPage(FinanceActivity::class.java) else showPremium(Feature.TOOLS)
-            }
-        }
-        items += u.tapRow(R.drawable.ic_book, lx("آموزش‌ها"), lx("قدم‌به‌قدم"), false) { openPage(GuideActivity::class.java) }
+        items += u.tapRow(R.drawable.ic_book, lx("آموزش‌ها"), lx("قدم‌به‌قدم، طبق حالت ساده یا پیشرفته"), false) { openPage(GuideActivity::class.java) }
         items += u.tapRow(R.drawable.ic_shield, lx("حریم خصوصی"), lx("داده‌ها فقط روی گوشی"), false) { showPrivacy() }
         items += u.tapRow(R.drawable.ic_info, lx("درباره"), lx("نسخه و جدول اشتراک"), false) { openPage(AboutActivity::class.java) }
 

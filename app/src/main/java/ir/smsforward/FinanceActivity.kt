@@ -167,14 +167,14 @@ class FinanceActivity : PageActivity() {
                 })
             }
         })
-        col.addView(u.card {
-            addView(u.text(lx("آخرین تراکنش‌ها"), 15f, true))
-            tx.take(15).forEach {
-                addView(u.text((if (it.isDeposit) "＋ " else "－ ") + Fa.toman(it.amountRial / 10) + " · " + lx(it.category), 13f, false,
-                    if (it.isDeposit) R.color.success else R.color.on_surface))
-                addView(u.hint(Fa.dateTime(it.time) + " · " + it.sender))
+        col.addView(u.text(lx("آخرین تراکنش‌ها"), 15f, true))
+        Pager<FinanceDb.Tx>(u, col, 15) { t ->
+            u.card {
+                addView(u.text((if (t.isDeposit) "＋ " else "－ ") + Fa.toman(t.amountRial / 10) + " · " + lx(t.category), 13f, false,
+                    if (t.isDeposit) R.color.success else R.color.on_surface))
+                addView(u.hint(Fa.dateTime(t.time) + " · " + t.sender))
             }
-        })
+        }.reset(tx)
         col.addView(u.button(lx("پاک کردن داده‌های مالی"), false) {
             MaterialAlertDialogBuilder(this, R.style.ThemeOverlay_App_Dialog)
                 .setTitle(lx("پاک کردن همه‌ی داده‌های مالی؟"))

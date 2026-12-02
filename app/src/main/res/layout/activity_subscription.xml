@@ -62,7 +62,8 @@
                         android:layout_height="26dp"
                         android:layout_gravity="center"
                         android:importantForAccessibility="no"
-                        android:src="@drawable/ic_crown" />
+                        android:src="@drawable/ic_crown"
+                        app:tint="#FFFFFFFF" />
                 </FrameLayout>
 
                 <LinearLayout

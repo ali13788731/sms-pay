@@ -13,9 +13,11 @@ abstract class RtlActivity : AppCompatActivity() {
     private var nightAtCreate = false
     private var fixedOnce = false
     private var paletteAtCreate = -1
+    private var advancedAtCreate = false
 
     override fun onCreate(savedInstanceState: android.os.Bundle?) {
         paletteAtCreate = Prefs(this).palette
+        advancedAtCreate = Prefs(this).advancedMode
         theme.applyStyle(Palettes.overlay(paletteAtCreate), true) // user's chosen color theme
         super.onCreate(savedInstanceState)
         nightAtCreate = isNightNow()
@@ -28,6 +30,14 @@ abstract class RtlActivity : AppCompatActivity() {
         val mode = Prefs(this).themeMode
         if (Prefs(this).palette != paletteAtCreate) { // رنگ تم عوض شده؛ صفحه‌های پشتی هم همان لحظه نو شوند
             recreate()
+            return
+        }
+        // حالت «ساده/پیشرفته» برای کل برنامه یکی است؛ اگر در صفحه‌ی دیگری عوض شده، این صفحه هم همان لحظه هماهنگ می‌شود
+        if (this is BaseActivity && Prefs(this).advancedMode != advancedAtCreate) {
+            if (this is ToolsActivity && !Prefs(this).advancedMode) {
+                startActivity(android.content.Intent(this, MainActivity::class.java).addFlags(android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP or android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP))
+                finish()
+            } else recreate()
             return
         }
         if (!fixedOnce && isNightNow() != App.wantsNight(mode)) {

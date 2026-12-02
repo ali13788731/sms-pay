@@ -250,7 +250,7 @@ abstract class PageActivity : BaseActivity() {
         }
         val bar = u.row().apply {
             setBackgroundColor(u.color(R.color.surface))
-            setPadding(u.dp(8), u.dp(8), u.dp(16), u.dp(8))
+            setPaddingRelative(u.dp(16), u.dp(8), u.dp(8), u.dp(8))
             addView(MaterialButton(this@PageActivity, null, com.google.android.material.R.attr.materialIconButtonStyle).apply {
                 setIconResource(R.drawable.ic_arrow_forward)
                 iconTint = android.content.res.ColorStateList.valueOf(u.color(R.color.on_surface))

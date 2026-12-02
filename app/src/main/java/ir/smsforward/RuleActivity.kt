@@ -394,8 +394,20 @@ class RuleActivity : BaseActivity() {
         if (v is ViewGroup) for (i in 0 until v.childCount) setTreeEnabled(v.getChildAt(i), on)
     }
 
+    private var senderGuideView: View? = null
+
     private fun renderFilter() {
         val listed = b.filterGroup.checkedChipId == b.filterListed.id
+        // راهنمای «فرستنده‌های مشخص» فقط وقتی این گزینه انتخاب است، بالای کادر فرستنده‌ها نشان داده می‌شود
+        if (senderGuideView == null) {
+            val parent = b.sendersLayout.parent as? ViewGroup
+            if (parent != null) {
+                val g = SenderGuide.card(Ui(this)).apply { (layoutParams as? ViewGroup.MarginLayoutParams)?.topMargin = (12 * resources.displayMetrics.density).toInt() }
+                parent.addView(g, parent.indexOfChild(b.sendersLayout))
+                senderGuideView = g
+            }
+        }
+        senderGuideView?.isVisible = listed
         b.sendersLayout.isVisible = listed
         b.filterPickRow.isVisible = listed
     }

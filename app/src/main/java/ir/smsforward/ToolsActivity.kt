@@ -69,7 +69,6 @@ class ToolsActivity : PageActivity() {
 
         col.addView(u.text(lx("اتصال و ارسال"), 16f, true, R.color.brand))
         nav(col, "📡", lx("کانال‌ها"), lx("تلگرام، بله، ایتا، روبیکا، وب‌هوک، ایمیل، ntfy"), lock, Feature.CHANNELS, "channels") { openPage(ChannelsActivity::class.java) }
-        nav(col, "📖", lx("آموزش‌ها"), lx("اتصال قدم‌به‌قدم هر بخش"), false, null, null) { openPage(GuideActivity::class.java) }
         nav(col, "📊", lx("داشبورد آمار"), lx("نمودار ارسال‌ها و وضعیت صف"), lock, Feature.TOOLS, "dashboard") { openPage(DashboardActivity::class.java) }
         nav(col, "💰", lx("مدیریت مالی"), lx("گزارش واریز و برداشت از پیامک بانک"), lock, Feature.TOOLS, "finance") { openPage(FinanceActivity::class.java) }
 

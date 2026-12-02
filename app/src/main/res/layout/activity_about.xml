@@ -59,7 +59,8 @@
                         android:layout_height="36dp"
                         android:layout_gravity="center"
                         android:importantForAccessibility="no"
-                        android:src="@drawable/ic_app" />
+                        android:src="@drawable/ic_app"
+                        app:tint="#FFFFFFFF" />
                 </FrameLayout>
 
                 <TextView

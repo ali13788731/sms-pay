@@ -82,6 +82,7 @@ class MainActivity : BaseActivity() {
         if (remainingMs != null && cur != null) {
             b.planPillText.text =
                 getString(R.string.plan_pill_active_timer, cur.plan.title(this), Countdown.format(this, remainingMs))
+            b.premiumSub.text = lx("{0} · {1} مانده", cur.plan.title(this), Countdown.format(this, remainingMs))
         }
     }
 
@@ -160,7 +161,37 @@ class MainActivity : BaseActivity() {
         renderRules(rules, on, premium, multi)
     }
 
+    private var ringStarted = false
+
+    /** نشان طلایی «پریمیوم فعال» روی صفحه‌ی اصلی: بعد از خرید یا فعال‌شدن اشتراک رایگان دیده می‌شود */
+    private fun renderPremiumBanner(premium: Boolean) {
+        b.premiumBanner.isVisible = premium
+        if (!premium) return
+        val cur = SubscriptionStore.current(this)
+        val left = Countdown.remaining(this)
+        b.premiumTitle.text = lx("👑 پریمیوم فعال است")
+        b.premiumSub.text = when {
+            cur != null && left != null -> lx("{0} · {1} مانده", cur.plan.title(this), Countdown.format(this, left))
+            cur != null -> cur.plan.title(this)
+            else -> lx("همه‌ی امکانات ویژه برایتان باز است")
+        }
+        b.premiumBanner.setOnClickListener { openSubscription() }
+        if (!ringStarted) {
+            ringStarted = true
+            val ring = b.premiumRing
+            ring.animate().scaleX(1.14f).scaleY(1.14f).alpha(0.3f).setDuration(1200).withEndAction(object : Runnable {
+                override fun run() {
+                    if (isFinishing || isDestroyed) return
+                    val grow = ring.scaleX < 1.05f
+                    ring.animate().scaleX(if (grow) 1.14f else 1f).scaleY(if (grow) 1.14f else 1f)
+                        .alpha(if (grow) 0.3f else 1f).setDuration(1200).withEndAction(this).start()
+                }
+            }).start()
+        }
+    }
+
     private fun renderPlan(premium: Boolean) {
+        renderPremiumBanner(premium)
         if (premium) {
             val cur = SubscriptionStore.current(this)
             b.planPillIcon.setImageResource(R.drawable.ic_verified)
