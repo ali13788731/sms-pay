@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <!-- رنگ‌های گرادیان کارت اصلی؛ با انتخاب تم رنگی عوض می‌شود -->
-    <attr name="heroStart" format="color" />
-    <attr name="heroEnd" format="color" />
-</resources>
