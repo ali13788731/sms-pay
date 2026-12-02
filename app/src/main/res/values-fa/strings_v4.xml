@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="perm_overview_title">دسترسی‌هایی که لازم داریم</string>
+    <string name="perm_overview_msg">فقط چیزهایی که برای کار برنامه لازم است. در مراحل بعد هر کدام را تأیید می‌کنید و هر وقت خواستید از تنظیمات گوشی تغییرش می‌دهید.</string>
+    <string name="perm_optional_tag">اختیاری</string>
+    <string name="perm_continue">ادامه</string>
+    <string name="pick_contact_failed">خواندن مخاطب انجام نشد.</string>
+    <string name="set_language_title">زبان برنامه</string>
+    <string name="set_language_hint">خودکار: مثل زبان گوشی (فارسی یا انگلیسی؛ برای هر زبان دیگر انگلیسی).</string>
+    <string name="lang_auto">خودکار</string>
+    <string name="lang_fa">فارسی</string>
+    <string name="lang_en">English</string>
+    <string name="set_advanced_title">حالت پیشرفته</string>
+    <string name="set_advanced_hint">خاموش: فقط امکانات ساده و ضروری. روشن: فیلتر، کانال‌ها، زمان‌بندی و همه‌ی گزینه‌ها.</string>
+    <string name="nav_home">خانه</string>
+    <string name="nav_log">گزارش</string>
+    <string name="nav_tools">ابزارها</string>
+    <string name="nav_settings">تنظیمات</string>
+    <string name="nav_more">بیشتر</string>
+    <string name="mode_normal">ساده</string>
+    <string name="mode_advanced">پیشرفته</string>
+    <string name="mode_hint_normal">فقط موارد اصلی: چه کسی بفرستد، به کجا برود و متن پیام.</string>
+    <string name="mode_hint_advanced">همه‌چیز: سیم‌کارت‌ها، کانال‌هایی مثل تلگرام و ایتا، فیلتر، زمان‌بندی و بیشتر. گزینه‌های «ویژه‌ی اشتراک» اشتراک می‌خواهند.</string>
+    <string name="adv_locked_hint">این گزینه‌ها اشتراک می‌خواهند. روی هر کدام بزنید تا ببینید چه کاری می‌کند.</string>
+    <string name="pinfo_title">امکان ویژه‌ی اشتراک</string>
+    <string name="pinfo_generic_title">همه‌ی امکانات را باز کنید</string>
+    <string name="pinfo_what">با اشتراک چه می‌گیرید</string>
+    <string name="pinfo_all">همه‌ی امکانات اشتراک</string>
+    <string name="pinfo_buy">مشاهده‌ی طرح‌های اشتراک</string>
+    <string name="onb_skip">رد کردن</string>
+    <string name="onb_next">بعدی</string>
+    <string name="onb_start">شروع</string>
+    <string name="onb_t1">پیامک‌ها را خودکار منتقل کن</string>
+    <string name="onb_d1">هر پیامکی که انتخاب کنی همان لحظه که می‌رسد به شماره‌ی دیگری می‌رود. لازم نیست برنامه باز باشد.</string>
+    <string name="onb_t2">یک قانون با سه لمس</string>
+    <string name="onb_d2">فرستنده را انتخاب کن، مقصد را بگذار و روشنش کن. برای بیشتر کاربران همین کافی است.</string>
+    <string name="onb_t3">ساده یا پیشرفته</string>
+    <string name="onb_d3">با حالت ساده شروع کن. وقتی فیلتر، زمان‌بندی یا تلگرام و ایتا خواستی، از تنظیمات به حالت پیشرفته برو.</string>
+    <string name="onb_t4">امن و خصوصی</string>
+    <string name="onb_d4">اطلاعاتت روی گوشی خودت می‌ماند. هر دسترسی فقط وقتی یک امکان لازمش دارد و با توضیح قبلی خواسته می‌شود.</string>
+    <string name="onb_t5">از اتفاق‌ها باخبر باش</string>
+    <string name="onb_d5">اجازه‌ی اعلان بده تا از مشکل‌ها باخبرت کنیم و پایان اشتراک را یادآوری کنیم.</string>
+    <string name="sub_compare_title">رایگان یا ویژه؟</string>
+    <string name="sub_compare_free">رایگان</string>
+    <string name="sub_compare_premium">ویژه</string>
+</resources>
