@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- تم‌های رنگی قابل انتخاب (Settings ← رنگ تم). فقط رنگ اصلی را عوض می‌کنند. -->
+    <style name="ThemeOverlay.Pal.Violet" parent="">
+        <item name="colorPrimary">#C3AEFF</item>
+        <item name="colorOnPrimary">#21005E</item>
+        <item name="colorPrimaryContainer">#432A9A</item>
+        <item name="colorOnPrimaryContainer">#E9DDFF</item>
+        <item name="colorSecondary">#C3AEFF</item>
+        <item name="colorOnSecondary">#21005E</item>
+        <item name="colorSecondaryContainer">#432A9A</item>
+        <item name="colorOnSecondaryContainer">#E9DDFF</item>
+        <item name="heroStart">#432A9A</item>
+        <item name="heroEnd">#432A9A</item>
+    </style>
+    <style name="ThemeOverlay.Pal.Blue" parent="">
+        <item name="colorPrimary">#9EC9FF</item>
+        <item name="colorOnPrimary">#00305F</item>
+        <item name="colorPrimaryContainer">#0F3F7A</item>
+        <item name="colorOnPrimaryContainer">#D6E6FF</item>
+        <item name="colorSecondary">#9EC9FF</item>
+        <item name="colorOnSecondary">#00305F</item>
+        <item name="colorSecondaryContainer">#0F3F7A</item>
+        <item name="colorOnSecondaryContainer">#D6E6FF</item>
+        <item name="heroStart">#0F3F7A</item>
+        <item name="heroEnd">#0F3F7A</item>
+    </style>
+    <style name="ThemeOverlay.Pal.Green" parent="">
+        <item name="colorPrimary">#7FDBA5</item>
+        <item name="colorOnPrimary">#00391D</item>
+        <item name="colorPrimaryContainer">#0F4A2B</item>
+        <item name="colorOnPrimaryContainer">#CDEFD9</item>
+        <item name="colorSecondary">#7FDBA5</item>
+        <item name="colorOnSecondary">#00391D</item>
+        <item name="colorSecondaryContainer">#0F4A2B</item>
+        <item name="colorOnSecondaryContainer">#CDEFD9</item>
+        <item name="heroStart">#0F4A2B</item>
+        <item name="heroEnd">#0F4A2B</item>
+    </style>
+    <style name="ThemeOverlay.Pal.Rose" parent="">
+        <item name="colorPrimary">#FFB1CB</item>
+        <item name="colorOnPrimary">#5F0030</item>
+        <item name="colorPrimaryContainer">#7A0F3A</item>
+        <item name="colorOnPrimaryContainer">#FFD9E5</item>
+        <item name="colorSecondary">#FFB1CB</item>
+        <item name="colorOnSecondary">#5F0030</item>
+        <item name="colorSecondaryContainer">#7A0F3A</item>
+        <item name="colorOnSecondaryContainer">#FFD9E5</item>
+        <item name="heroStart">#7A0F3A</item>
+        <item name="heroEnd">#7A0F3A</item>
+    </style>
+    <style name="ThemeOverlay.Pal.Orange" parent="">
+        <item name="colorPrimary">#FFB59B</item>
+        <item name="colorOnPrimary">#5B1700</item>
+        <item name="colorPrimaryContainer">#7A2A0C</item>
+        <item name="colorOnPrimaryContainer">#FFDBCF</item>
+        <item name="colorSecondary">#FFB59B</item>
+        <item name="colorOnSecondary">#5B1700</item>
+        <item name="colorSecondaryContainer">#7A2A0C</item>
+        <item name="colorOnSecondaryContainer">#FFDBCF</item>
+        <item name="heroStart">#7A2A0C</item>
+        <item name="heroEnd">#7A2A0C</item>
+    </style>
+    <style name="ThemeOverlay.Pal.Slate" parent="">
+        <item name="colorPrimary">#B6CAD4</item>
+        <item name="colorOnPrimary">#10222B</item>
+        <item name="colorPrimaryContainer">#2B3A42</item>
+        <item name="colorOnPrimaryContainer">#DCE5EA</item>
+        <item name="colorSecondary">#B6CAD4</item>
+        <item name="colorOnSecondary">#10222B</item>
+        <item name="colorSecondaryContainer">#2B3A42</item>
+        <item name="colorOnSecondaryContainer">#DCE5EA</item>
+        <item name="heroStart">#2B3A42</item>
+        <item name="heroEnd">#2B3A42</item>
+    </style>
+</resources>
