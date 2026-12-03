@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feat_channels_title">ارسال به پیام‌رسان‌ها و ایمیل</string>
+    <string name="feat_channels_desc">تلگرام، بله، ایتا، روبیکا، وب‌هوک، ایمیل و ntfy؛ با صف و تلاش مجدد خودکار.</string>
+    <string name="feat_channels_hint">ارسال به کانال‌های اینترنتی ویژه‌ی اشتراک است.</string>
+
+    <string name="feat_filter_title">فیلتر هوشمند متن</string>
+    <string name="feat_filter_desc">فقط پیامک‌هایی که شامل کلمه یا عبارت منظم (Regex) شما هستند؛ کلمات ممنوع و حداقل طول.</string>
+    <string name="feat_filter_hint">فیلتر متن پیام ویژه‌ی اشتراک است.</string>
+
+    <string name="feat_schedule_title">زمان‌بندی و اولویت</string>
+    <string name="feat_schedule_desc">بازه‌ی ساعت و روزهای هفته، اولویت قانون‌ها و توقف بعد از یک قانون.</string>
+    <string name="feat_schedule_hint">زمان‌بندی و اولویت قانون ویژه‌ی اشتراک است.</string>
+
+    <string name="feat_smart_title">استخراج کد، مبلغ و فیلتر تبلیغ</string>
+    <string name="feat_smart_desc">کد تأیید و مبلغ تمیز در پیام، حذف پیامک تبلیغاتی و هشدار پیامک مشکوک.</string>
+    <string name="feat_smart_hint">فیلتر هوشمند پیامک ویژه‌ی اشتراک است.</string>
+
+    <string name="feat_notif_title">اعلان برنامه‌ها</string>
+    <string name="feat_notif_desc">اعلان برنامه‌ی بانک و برنامه‌های انتخابی هم مثل پیامک منتقل می‌شود.</string>
+    <string name="feat_notif_hint">منبع اعلان برنامه‌ها ویژه‌ی اشتراک است.</string>
+
+    <string name="feat_tools_title">ابزارهای حرفه‌ای</string>
+    <string name="feat_tools_desc">داشبورد آمار، مدیریت مالی، کنترل از راه دور، پایش سلامت، قفل برنامه و پشتیبان‌گیری.</string>
+    <string name="feat_tools_hint">این ابزار ویژه‌ی اشتراک است.</string>
+
+    <string name="use_channel">ارسال به کانال‌های اینترنتی</string>
+    <string name="use_adv_filter">فیلتر متن و اولویت</string>
+    <string name="use_schedule">زمان‌بندی</string>
+    <string name="use_notif_src">منبع اعلان برنامه‌ها</string>
+
+    <string name="log_will_retry">ارسال ناموفق بود؛ دوباره تلاش می‌شود</string>
+    <string name="section_advanced">پیشرفته</string>
+    <string name="widget_desc">روشن و خاموش‌کردن سریع ارسال خودکار</string>
+</resources>
