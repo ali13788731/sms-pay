@@ -116,9 +116,10 @@ This policy may be updated when app features, permissions, or legal requirements
 
 ## 13. Contact
 
-For privacy questions or requests, contact:
+For privacy questions, support, or data-related requests, contact the developer:
 
-**Support email:** [Replace this placeholder with your support email address]
+- **Email:** [ali_faraji78@yahoo.com](mailto:ali_faraji78@yahoo.com)
+- **Phone:** [+98 910 194 5752](tel:+989101945752)
 
 ---
 
