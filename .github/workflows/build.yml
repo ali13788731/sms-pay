@@ -91,3 +91,16 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: app/build/outputs/apk/store/release/*.apk
+
+      # آخرین APK امضاشده برای بررسی گوگل؛ لینک ثابت و عمومی در هر push روی main به‌روزرسانی می‌شود
+      - name: Publish latest Google review APK
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: google-review
+          name: Google Play Review APK
+          target_commitish: main
+          prerelease: true
+          make_latest: false
+          overwrite_files: true
+          files: app/build/outputs/apk/store/release/*.apk
