@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- رنگ‌های گرادیان کارت اصلی؛ با انتخاب تم رنگی عوض می‌شود -->
+    <attr name="heroStart" format="color" />
+    <attr name="heroEnd" format="color" />
+    <!-- دکمه‌ی علامت سؤال انیمیشنی که راهنمای همان بخش را باز می‌کند -->
+    <declare-styleable name="HelpButton">
+        <attr name="helpTopic" format="string" />
+        <attr name="helpLight" format="boolean" />
+    </declare-styleable>
+</resources>
